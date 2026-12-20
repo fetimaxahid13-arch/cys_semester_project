@@ -1,0 +1,21 @@
+[Unit]
+Description=Static ARP entry for lab gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# EDIT THE LINE BELOW: replace AA:BB:CC:DD:EE:FF with the host's real
+# VMnet1 MAC address (see victim-scripts/03_apply_static_arp_defense.sh
+# for how to find it), and 192.168.50.1 if your gateway IP differs.
+ExecStart=/usr/sbin/arp -s 192.168.50.1 AA:BB:CC:DD:EE:FF
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+
+# --- Install on the VICTIM VM ---
+# sudo cp static-arp.service /etc/systemd/system/
+# sudo systemctl daemon-reload
+# sudo systemctl enable static-arp.service
+# sudo systemctl start static-arp.service
